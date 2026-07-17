@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Font Horror -->
+<link href="https://fonts.googleapis.com/css2?family=Metal+Mania&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html,body{
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    background:transparent;
+}
+
+/* Bara în care rulează textul */
+.marquee{
+    position:absolute;
+    top:25px;
+    width:100%;
+    overflow:hidden;
+    white-space:nowrap;
+    pointer-events:none;
+}
+
+/* Text */
+.marquee span{
+    display:inline-block;
+    padding-left:100%;
+    animation:marquee 20s linear infinite,
+              flicker 2.5s infinite alternate;
+
+    font-family:'Metal Mania', cursive;
+    font-size:54px;
+    letter-spacing:4px;
+
+    color:rgba(255,255,255,.08);
+    -webkit-text-stroke:1px #7d0000;
+
+    text-shadow:
+        0 0 5px #8b0000,
+        0 0 12px #700000,
+        0 0 25px #450000,
+        0 0 45px #1f0000;
+}
+
+/* Efect de rulare */
+@keyframes marquee{
+    from{
+        transform:translateX(0);
+    }
+    to{
+        transform:translateX(-100%);
+    }
+}
+
+/* Pâlpâire ca un bec defect */
+@keyframes flicker{
+
+    0%,18%,22%,25%,53%,57%,100%{
+        opacity:1;
+    }
+
+    20%,24%,55%{
+        opacity:.35;
+    }
+
+    56%{
+        opacity:.7;
+    }
+}
+
+/* Fum discret */
+.marquee::after{
+    content:"";
+    position:absolute;
+    top:-20px;
+    left:-10%;
+    width:120%;
+    height:120px;
+
+    background:
+    radial-gradient(circle,
+    rgba(255,255,255,.08) 0%,
+    rgba(255,255,255,.03) 35%,
+    transparent 70%);
+
+    filter:blur(30px);
+
+    animation:smoke 12s ease-in-out infinite alternate;
+}
+
+@keyframes smoke{
+
+    from{
+        transform:translateX(-30px);
+        opacity:.35;
+    }
+
+    to{
+        transform:translateX(30px);
+        opacity:.12;
+    }
+
+}
+</style>
+</head>
+
+<body>
+
+<div class="marquee">
+<span>
+
+👻 BINE AI VENIT • ASTĂZI JUCĂM <strong>DEMONOLOGIST</strong> • 👁️ NU STINGE LUMINA... SAU POATE DA... • 😈 AI CURAJ SĂ RĂMÂI PÂNĂ LA FINAL? • 🔥 FOLLOW CA SĂ NU RATEZI LIVE-URILE • 👻 BINE AI VENIT • ASTĂZI JUCĂM DEMONOLOGIST • 👁️ NU STINGE LUMINA... SAU POATE DA... • 😈 AI CURAJ SĂ RĂMÂI PÂNĂ LA FINAL? • 🔥 FOLLOW CA SĂ NU RATEZI LIVE-URILE •
+
+</span>
+</div>
+
+</body>
+</html>
